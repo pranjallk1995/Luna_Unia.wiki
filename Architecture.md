@@ -1,0 +1,39 @@
+## Architecture
+
+### Luna ecosystem
+
+![Luna ecosystem architecture](https://github.com/pranjallk1995/Luna_Unia/raw/main/docs/luna-ecosystem.svg)
+
+Every Luna app is a Streamlit UI plus a FastMCP service on Luna Sentia's
+`luna_sentia_network`: its data lives in Sentia's PostgreSQL, people sign in
+through Sentia's `auth`, and model calls go to Sentia's Ollama. Orange lines are
+Visia image URLs that other apps use: food images for Vita, room images for
+Lumia, and cover art for Vibia. Grey dashed lines are planned: links into Fiora
+(tax details from Lexia, transaction image and icon URLs from Visia). Luna Unia
+is the one home for all of them, on port 42069: it checks which Luna stacks are
+running and opens each one with the shared sign-in.
+
+| Component | Technology | Purpose |
+| --- | --- | --- |
+| UI (`luna-unia-ui`, `:42069`) | Streamlit, httpx | App cards with live status; each running app's card opens it |
+| Sign-in | Luna Sentia's `auth` | The shared `luna_sso` session, plus Unia's own allowlist |
+
+## How detection works
+
+Unia joins `luna_sentia_network` and asks every stack's services, all at once, whether
+they answer (2 seconds at most each):
+
+| Stack | Checks | Card opens |
+| --- | --- | --- |
+| Visia, Vita, Lumia, Fiora, Lexia, Vibia | `http://luna-<app>-ui:8501/_stcore/health`, then `http://luna-<app>-mcp:8000/health` | The app's UI |
+| Sentia | Adminer (`luna-sentia-adminer:8080`), sign-on (`luna-sentia-auth:8000/health`), and models (`luna-sentia-ollama:11434/api/version`) | Adminer |
+
+- **Running:** every check answers. The card opens the app.
+- **`MCP not responding`** (or another service): the UI answers but a service behind it
+  does not. The card still opens the app, which may show errors until that service is up.
+- **Not running:** the UI does not answer. The card is dimmed and does not open.
+
+The grid checks again every 15 seconds while the page is open; **Check again** checks
+at once. Unia finds stacks by these network aliases, so it needs no Docker socket and
+sees nothing else on the host. The list of stacks, their descriptions, and their
+localhost ports is `LUNA_APPS` in `ui/config.py`; add a new app there.
