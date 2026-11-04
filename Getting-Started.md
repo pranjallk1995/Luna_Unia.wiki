@@ -7,7 +7,7 @@ every app, and Unia last.
 Create a private `.env` from `.env.example`:
 
 ```dotenv
-LUNAUNIA_ALLOWED_EMAILS=you@example.com
+LUNAUNIA_ALLOWED_EMAILS=*
 LUNAUNIA_URL_TEMPLATE=https://{app}.example.com
 LUNA_SSO_URL=https://auth.example.com
 LUNA_SSO_INTERNAL_URL=http://luna-sentia-auth:8000

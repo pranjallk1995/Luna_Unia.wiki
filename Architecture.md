@@ -38,3 +38,7 @@ The grid checks again every 15 seconds while the page is open; **Check again** c
 at once. Unia finds stacks by these network aliases, so it needs no Docker socket and
 sees nothing else on the host. The list of stacks, their descriptions, and their
 localhost ports is `LUNA_APPS` in `ui/config.py`; add a new app there.
+
+## Who sees what
+
+Unia shows each person only the apps they can use. Apps the owner has hidden at Luna Sentia's `/admin` do not appear, within about a minute, and only the owner sees Sentia's services. Set `LUNAUNIA_ALLOWED_EMAILS` to `*` for everyone with a Luna account, or to a comma-separated list. Unia keeps no data of its own; see [Users and separate storage](https://github.com/pranjallk1995/Luna_Sentia#users-and-separate-storage).
