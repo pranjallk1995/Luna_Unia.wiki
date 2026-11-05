@@ -17,9 +17,11 @@ LUNA_SSO_INTERNAL_URL=http://luna-sentia-auth:8000
   `vita`, `lumia`, `fiora`, `lexia`, or `vibia`. Leave it blank to open each app at its
   localhost port (18501 to 18506). `LUNA<APP>_URL`, such as `LUNAVIBIA_URL`, sets one
   app's address when it does not follow the pattern.
-- Luna Sentia's card opens Adminer at `LUNASENTIA_URL` (default
-  `http://localhost:19080`). Adminer listens only on localhost, so the link works only
-  on the machine running Luna.
+- Luna Sentia's card opens its user settings, `/admin` at `LUNA_SSO_URL`, and only the
+  owner sees it. Its second link opens Adminer at `LUNASENTIA_URL` (default
+  `http://localhost:19080`, which works only on the machine running Luna). To open it
+  from other devices, route a public hostname to `127.0.0.1:19080` in your tunnel and
+  set `LUNASENTIA_URL` to it. The link goes while Adminer is down.
 - Sign-in goes through Luna Sentia's single sign-on, as in every Luna app; see
   [Single sign-on](https://github.com/pranjallk1995/Luna_Sentia#single-sign-on). With
   `SENTIA_AUTH_COOKIE_DOMAIN` set, Unia must be reached under that domain, like every
