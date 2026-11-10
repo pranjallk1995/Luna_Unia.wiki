@@ -31,6 +31,7 @@ they answer (2 seconds at most each):
 | Stack | Checks | Card opens |
 | --- | --- | --- |
 | Visia, Vita, Lumia, Fiora, Lexia, Vibia | `http://luna-<app>-ui:8501/_stcore/health` (kept by the React apps as an alias of `/health`), then `http://luna-<app>-mcp:8000/health` | The app's UI |
+| Socia | `http://luna-socia-ui:8501/health`; it has no MCP server | The chat, for the owner only |
 | Sentia | Adminer (`luna-sentia-adminer:8080`), sign-on (`luna-sentia-auth:8000/health`), and models (`luna-sentia-ollama:11434/api/version`) | Adminer |
 
 - **Running:** every check answers. The card opens the app.
