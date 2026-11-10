@@ -8,20 +8,23 @@ Create a private `.env` from `.env.example`:
 
 ```dotenv
 LUNAUNIA_ALLOWED_EMAILS=*
-LUNAUNIA_URL_TEMPLATE=https://{app}.example.com
-LUNA_SSO_URL=https://auth.example.com
+LUNAUNIA_URL_TEMPLATE=
+LUNA_SSO_URL=http://localhost:19090
 LUNA_SSO_INTERNAL_URL=http://luna-sentia-auth:8000
 ```
 
 - `LUNAUNIA_URL_TEMPLATE` is where the cards send the browser: `{app}` becomes `visia`,
   `vita`, `lumia`, `fiora`, `lexia`, or `vibia`. Leave it blank to open each app at its
-  localhost port (18501 to 18506). `LUNA<APP>_URL`, such as `LUNAVIBIA_URL`, sets one
+  localhost port (18501 to 18506). With a tunnel, set it, for example
+  `https://{app}.example.com`, and `LUNA_SSO_URL` to Sentia's public sign-on address. `LUNA<APP>_URL`, such as `LUNAVIBIA_URL`, sets one
   app's address when it does not follow the pattern.
 - Luna Sentia's card opens its user settings, `/admin` at `LUNA_SSO_URL`, and only the
-  owner sees it. Its second link opens Adminer at `LUNASENTIA_URL` (default
-  `http://localhost:19080`, which works only on the machine running Luna). To open it
-  from other devices, route a public hostname to `127.0.0.1:19080` in your tunnel and
-  set `LUNASENTIA_URL` to it. The link goes while Adminer is down.
+  owner sees it. Beside them are links to Adminer at `LUNASENTIA_URL` (default
+  `http://localhost:19080`, which works only on the machine running Luna) and to the
+  model monitor at `LUNASENTIA_MONITOR_URL` (default `http://localhost:19081`). To open
+  them from other devices, route public hostnames to those ports in your tunnel and set
+  the two addresses to them; the monitor signs in through Sentia, so its address must be
+  under `SENTIA_AUTH_COOKIE_DOMAIN`. Each link goes while its service is down.
 - Sign-in goes through Luna Sentia's single sign-on, as in every Luna app; see
   [Single sign-on](https://github.com/pranjallk1995/Luna_Sentia#single-sign-on). With
   `SENTIA_AUTH_COOKIE_DOMAIN` set, Unia must be reached under that domain, like every
