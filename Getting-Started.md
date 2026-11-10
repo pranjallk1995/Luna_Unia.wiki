@@ -25,6 +25,10 @@ LUNA_SSO_INTERNAL_URL=http://luna-sentia-auth:8000
   them from other devices, route public hostnames to those ports in your tunnel and set
   the two addresses to them; the monitor signs in through Sentia, so its address must be
   under `SENTIA_AUTH_COOKIE_DOMAIN`. Each link goes while its service is down.
+- Sentia's card also links to ComfyUI, which makes Luna Socia's pictures, at
+  `LUNASENTIA_COMFYUI_URL` (default `http://localhost:19082`). ComfyUI has no sign-in, so
+  keep it off the tunnel unless something else guards it.
+- Luna Socia's card, also for the owner only, opens the chat.
 - Sign-in goes through Luna Sentia's single sign-on, as in every Luna app; see
   [Single sign-on](https://github.com/pranjallk1995/Luna_Sentia#single-sign-on). With
   `SENTIA_AUTH_COOKIE_DOMAIN` set, Unia must be reached under that domain, like every
@@ -36,3 +40,4 @@ docker compose up -d
 ```
 
 - UI: <http://127.0.0.1:42069>
+

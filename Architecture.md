@@ -32,7 +32,7 @@ they answer (2 seconds at most each):
 | --- | --- | --- |
 | Visia, Vita, Lumia, Fiora, Lexia, Vibia | `http://luna-<app>-ui:8501/_stcore/health` (kept by the React apps as an alias of `/health`), then `http://luna-<app>-mcp:8000/health` | The app's UI |
 | Socia | `http://luna-socia-ui:8501/health`; it has no MCP server | The chat, for the owner only |
-| Sentia | Adminer (`luna-sentia-adminer:8080`), sign-on (`luna-sentia-auth:8000/health`), and models (`luna-sentia-ollama:11434/api/version`) | Adminer |
+| Sentia | Adminer (`luna-sentia-adminer:8080`), sign-on (`luna-sentia-auth:8000/health`), models (`luna-sentia-ollama:11434/api/version`), the model monitor (`luna-sentia-monitor:8000/health`), and ComfyUI (`luna-sentia-comfyui:8188/system_stats`) | Its user settings, with links to Adminer, the model monitor, and ComfyUI |
 
 - **Running:** every check answers. The card opens the app.
 - **`MCP not responding`** (or another service): the UI answers but a service behind it
