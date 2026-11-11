@@ -26,7 +26,7 @@ LUNA_SSO_INTERNAL_URL=http://luna-sentia-auth:8000
 - Luna Sentia's card opens its user settings, `/admin` at `LUNA_SSO_URL`, and only the
   owner sees it. Beside them are links to Adminer at `LUNASENTIA_URL` (default
   `http://localhost:19000`, which works only on the machine running Luna) and to the
-  model monitor at `LUNASENTIA_MONITOR_URL` (default `http://localhost:19004`). To open
+  model monitor at `LUNASENTIA_MONITOR_URL` (default `http://localhost:19003`). To open
   them from other devices, route public hostnames to those ports in your tunnel and set
   the two addresses to them; the monitor signs in through Sentia, so its address must be
   under `SENTIA_AUTH_COOKIE_DOMAIN`. Each link goes while its service is down.
