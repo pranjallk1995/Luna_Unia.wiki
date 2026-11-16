@@ -21,7 +21,7 @@
 
 Every Luna app but Luna Socia is a React UI plus a FastMCP service on Luna Sentia's
 `luna_sentia_network`; Socia, the owner's chat with Luna, is one service with no MCP
-server. Each app's data lives in Sentia's PostgreSQL, people sign in through Sentia's
+server of its own. Each app's data lives in Sentia's PostgreSQL, people sign in through Sentia's
 `auth`, and model calls go through Sentia's model monitor, which times each one, samples
 the GPU and keeps Socia's chat model resident, to its Ollama. Socia's pictures come from
 Sentia's ComfyUI, which takes turns with Ollama on the GPU. Visia's SigLIP 2, Vibia's CLAP
@@ -31,7 +31,9 @@ for Lumia, and cover art for Vibia. Grey dashed lines are planned: links into Fi
 details from Lexia, transaction image and icon URLs from Visia). Luna Unia is the one home
 for the other apps, on port 42069: it checks which Luna stacks are running and opens each
 one with the shared sign-in. The purple line is the mood and beats of the track Vibia
-plays, which Lumia's lights follow.
+plays, which Lumia's lights follow. The green line is Socia using every app's MCP tools,
+and Sentia's, as the owner: it signs in to them with OAuth like any MCP client, so Luna can
+play music, dim the lights or find a photo from the chat.
 
 | Component | Technology | Purpose |
 | --- | --- | --- |
@@ -46,7 +48,7 @@ they answer (2 seconds at most each):
 | Stack | Checks | Card opens |
 | --- | --- | --- |
 | Visia, Vita, Lumia, Fiora, Lexia, Vibia | `http://luna-<app>-ui:8501/_stcore/health` (kept by the React apps as an alias of `/health`), then `http://luna-<app>-mcp:8000/health` | The app's UI |
-| Socia | `http://luna-socia-ui:8501/health`; it has no MCP server | The chat, for the owner only |
+| Socia | `http://luna-socia-ui:8501/health`; it has no MCP server of its own | The chat, for the owner only |
 | Sentia | Adminer (`luna-sentia-adminer:8080`), sign-on (`luna-sentia-auth:8000/health`), models (`luna-sentia-ollama:11434/api/version`), the model monitor (`luna-sentia-monitor:8000/health`), and ComfyUI (`luna-sentia-comfyui:8188/system_stats`) | Its user settings, with links to Adminer, the model monitor, and ComfyUI |
 
 - **Running:** every check answers. The card opens the app.
