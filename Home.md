@@ -2,7 +2,7 @@
 ![Docker Compose v2](https://img.shields.io/badge/Docker_Compose-v2-2496ED?logo=docker&logoColor=white)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![Luna Sentia required](https://img.shields.io/badge/Luna_Sentia-required-111111?logo=ollama&logoColor=white)
-![Status: early](https://img.shields.io/badge/Status-early-D29922)
+![Status: v1.4.3](https://img.shields.io/badge/Status-v1.4.3-2EA043)
 
 ## One home for every Luna app
 
