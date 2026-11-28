@@ -15,7 +15,7 @@ every cloned app, with Unia last. Once each stack is up, it deletes the images i
 replaced. Open <http://localhost:42069> and sign in as Sentia's owner with one click: a card
 appears for each app that is running. To run your local code instead, use
 `./Luna_Sentia/luna.sh start --build`. Before giving Unia a public address, set your own
-values as described in [Start](#start). Every option of `luna.sh` is in
+values as described in [Start](https://github.com/pranjallk1995/Luna_Unia/wiki/Getting-Started#start). Every option of `luna.sh` is in
 [Start everything](https://github.com/pranjallk1995/Luna_Sentia#start-everything).
 
 <p align="center">
@@ -39,12 +39,7 @@ Start [Luna Sentia](https://github.com/pranjallk1995/Luna_Sentia) first and wait
 its `auth` service is healthy; Unia needs no database. `../luna.sh start` starts Sentia,
 every app, and Unia last.
 
-> **On one machine, no `.env` is needed.** With no allowlist only Sentia's
-> owner may sign in. Clone this repository beside `Luna_Sentia` and run `./Luna_Sentia/luna.sh start`.
-> Set your own values, as below, before reaching Unia through a tunnel: `luna.sh` refuses a
-> public address that still uses a default.
-
-For a tunnel, create a private `.env` from `.env.example`:
+A fresh clone needs no `.env`: `luna.sh start` runs Unia with localhost defaults, where only Luna Sentia's owner may use it. To change that, create a private `.env` from `.env.example`:
 
 ```dotenv
 LUNAUNIA_ALLOWED_EMAILS=*
@@ -77,4 +72,9 @@ docker compose up -d
 ```
 
 - UI: <http://127.0.0.1:42069>
+
+> **On one machine, no `.env` is needed.** With no allowlist only Sentia's
+> owner may sign in. Clone this repository beside `Luna_Sentia` and run `./Luna_Sentia/luna.sh start`.
+> Set your own values, as below, before reaching Unia through a tunnel: `luna.sh` refuses a
+> public address that still uses a default.
 

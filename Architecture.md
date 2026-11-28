@@ -50,7 +50,7 @@ they answer (2 seconds at most each):
 | Stack | Checks | Card opens |
 | --- | --- | --- |
 | Visia, Vita, Lumia, Fiora, Lexia, Vibia | `http://luna-<app>-ui:8501/_stcore/health` (kept by the React apps as an alias of `/health`), then `http://luna-<app>-mcp:8000/health` | The app's UI |
-| Socia | `http://luna-socia-ui:8501/health`; it has no MCP server of its own | The chat, for the owner only |
+| Socia | `http://luna-socia-ui:8501/health`; it has no MCP server | The chat, for the owner only |
 | Sentia | Adminer (`luna-sentia-adminer:8080`), sign-on (`luna-sentia-auth:8000/health`), models (`luna-sentia-ollama:11434/api/version`), the model monitor (`luna-sentia-monitor:8000/health`), and the image service (`luna-sentia-imagegen:8000/health`) | Its user settings, with links to Adminer and the model monitor |
 
 - **Running:** every check answers. The card opens the app.
@@ -65,4 +65,5 @@ localhost ports is `LUNA_APPS` in `ui/config.py`; add a new app there.
 
 ## Who sees what
 
-Unia shows each person only the apps they can use. Apps the owner has hidden at Luna Sentia's `/admin` do not appear, within about a minute, and only the owner sees Sentia's services. Set `LUNAUNIA_ALLOWED_EMAILS` to `*` for everyone with a Luna account, or to a comma-separated list. Unia keeps no data of its own; see [Users and separate storage](https://github.com/pranjallk1995/Luna_Sentia#users-and-separate-storage).
+Unia shows each person only the apps they can use. Apps the owner has hidden at Luna Sentia's `/admin` do not appear, within about a minute, and only the owner sees Sentia's services and Luna Socia. Set `LUNAUNIA_ALLOWED_EMAILS` to `*` for everyone with a Luna account, to a comma-separated list, or leave it blank (the default) for Sentia's owner only. Unia keeps no data of its own; see [Users and separate storage](https://github.com/pranjallk1995/Luna_Sentia#users-and-separate-storage).
+
