@@ -16,7 +16,7 @@ replaced. Open <http://localhost:42069> and sign in as Sentia's owner with one c
 appears for each app that is running. To run your local code instead, use
 `./Luna_Sentia/luna.sh start --build`. Before giving Unia a public address, set your own
 values as described in [Start](https://github.com/pranjallk1995/Luna_Unia/wiki/Getting-Started#start). Every option of `luna.sh` is in
-[Start everything](https://github.com/pranjallk1995/Luna_Sentia#start-everything).
+[Start everything](https://github.com/pranjallk1995/Luna_Sentia/wiki/Getting-Started#start-everything).
 
 <p align="center">
   <a href="https://github.com/pranjallk1995/Luna_Sentia/blob/main/assets/luna-sh-demo.mp4"><img src="https://raw.githubusercontent.com/pranjallk1995/Luna_Sentia/main/assets/luna-sh-demo.webp" alt="A terminal running luna.sh: starting Sentia and every app, showing one app's containers, stopping and starting Lumia alone, listing every app's containers, then watching Lumia while a saved file syncs and restarts its UI" width="900"></a>
@@ -62,7 +62,7 @@ LUNA_SSO_INTERNAL_URL=http://luna-sentia-auth:8000
   under `SENTIA_AUTH_COOKIE_DOMAIN`. Each link goes while its service is down.
 - Luna Socia's card, also for the owner only, opens the chat.
 - Sign-in goes through Luna Sentia's single sign-on, as in every Luna app; see
-  [Single sign-on](https://github.com/pranjallk1995/Luna_Sentia#single-sign-on). With
+  [Single sign-on](https://github.com/pranjallk1995/Luna_Sentia/wiki/Architecture#single-sign-on). With
   `SENTIA_AUTH_COOKIE_DOMAIN` set, Unia must be reached under that domain, like every
   app: route a public hostname such as `unia.example.com` to `127.0.0.1:42069` in your
   tunnel.

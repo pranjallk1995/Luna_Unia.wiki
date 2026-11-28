@@ -5,7 +5,7 @@
 ![Luna ecosystem architecture](https://github.com/pranjallk1995/Luna_Unia/raw/main/docs/luna-ecosystem.svg)
 
 <!-- luna-models:start -->
-**Which app uses which model.** All of them run on Luna Sentia, which keeps Socia's chat model on the GPU and lets the others visit; see its [Models](https://github.com/pranjallk1995/Luna_Sentia#models) and [Changing a model](https://github.com/pranjallk1995/Luna_Sentia#changing-a-model).
+**Which app uses which model.** All of them run on Luna Sentia, which keeps Socia's chat model on the GPU and lets the others visit; see its [Models](https://github.com/pranjallk1995/Luna_Sentia/wiki/Architecture#models) and [Changing a model](https://github.com/pranjallk1995/Luna_Sentia/wiki/Architecture#changing-a-model).
 
 | Model | Served by | Used by | Before changing it |
 | --- | --- | --- | --- |
@@ -65,5 +65,5 @@ localhost ports is `LUNA_APPS` in `ui/config.py`; add a new app there.
 
 ## Who sees what
 
-Unia shows each person only the apps they can use. Apps the owner has hidden at Luna Sentia's `/admin` do not appear, within about a minute, and only the owner sees Sentia's services and Luna Socia. Set `LUNAUNIA_ALLOWED_EMAILS` to `*` for everyone with a Luna account, to a comma-separated list, or leave it blank (the default) for Sentia's owner only. Unia keeps no data of its own; see [Users and separate storage](https://github.com/pranjallk1995/Luna_Sentia#users-and-separate-storage).
+Unia shows each person only the apps they can use. Apps the owner has hidden at Luna Sentia's `/admin` do not appear, within about a minute, and only the owner sees Sentia's services and Luna Socia. Set `LUNAUNIA_ALLOWED_EMAILS` to `*` for everyone with a Luna account, to a comma-separated list, or leave it blank (the default) for Sentia's owner only. Unia keeps no data of its own; see [Users and separate storage](https://github.com/pranjallk1995/Luna_Sentia/wiki/Architecture#users-and-separate-storage).
 
