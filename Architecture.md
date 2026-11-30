@@ -42,6 +42,15 @@ play music, dim the lights or find a photo from the chat.
 | UI (`luna-unia-ui`, `:42069`) | React + TypeScript (Vite), served by a Starlette gateway | App cards with live status; each running app's card opens it |
 | Sign-in | Luna Sentia's `auth` | The shared `luna_sso` session, plus Unia's own allowlist |
 
+## Data model
+
+Unia has no database tables and no volume, so it has no database diagram. Its one piece of data is the list of Luna
+apps in [`ui/config.py`](https://github.com/pranjallk1995/Luna_Unia/blob/main/ui/config.py) (`LUNA_APPS`): each app's
+name, what it does, its address, and where its health is checked. Who you are comes from Luna Sentia's sign-in, and
+whether each app is running from its health check, every time the page asks; nothing is kept between checks. Each
+app's own data is in its wiki's Data model section, and the sign-in's in
+[Luna Sentia's](https://github.com/pranjallk1995/Luna_Sentia/wiki/Architecture).
+
 ## How detection works
 
 Unia joins `luna_sentia_network` and asks every stack's services, all at once, whether
