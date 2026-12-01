@@ -55,10 +55,11 @@ LUNA_SSO_INTERNAL_URL=http://luna-sentia-auth:8000
   app's address when it does not follow the pattern.
 - Luna Sentia's card opens its user settings, `/admin` at `LUNA_SSO_URL`, and only the
   owner sees it. Beside them are links to Adminer at `LUNASENTIA_URL` (default
-  `http://localhost:19000`, which works only on the machine running Luna) and to the
-  model monitor at `LUNASENTIA_MONITOR_URL` (default `http://localhost:19003`). To open
+  `http://localhost:19000`, which works only on the machine running Luna), to the
+  model monitor at `LUNASENTIA_MONITOR_URL` (default `http://localhost:19002`), and to SonarQube, every app's
+  code quality, at `LUNASENTIA_SONAR_URL` (default `http://localhost:19003`). To open
   them from other devices, route public hostnames to those ports in your tunnel and set
-  the two addresses to them; the monitor signs in through Sentia, so its address must be
+  the addresses to them; the monitor signs in through Sentia, so its address must be
   under `SENTIA_AUTH_COOKIE_DOMAIN`. Each link goes while its service is down.
 - Luna Socia's card, also for the owner only, opens the chat.
 - Sign-in goes through Luna Sentia's single sign-on, as in every Luna app; see
