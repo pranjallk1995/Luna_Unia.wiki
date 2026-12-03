@@ -49,8 +49,8 @@ LUNA_SSO_INTERNAL_URL=http://luna-sentia-auth:8000
 ```
 
 - `LUNAUNIA_URL_TEMPLATE` is where the cards send the browser: `{app}` becomes `visia`,
-  `vita`, `lumia`, `fiora`, `lexia`, `vibia`, or `socia`. Leave it blank to open each app at its
-  localhost port (18500 to 18506). With a tunnel, set it, for example
+  `vita`, `lumia`, `fiora`, `lexia`, `vibia`, `eurekia`, or `socia`. Leave it blank to open each app at its
+  localhost port (18500 to 18508). With a tunnel, set it, for example
   `https://{app}.example.com`, and `LUNA_SSO_URL` to Sentia's public sign-on address. `LUNA<APP>_URL`, such as `LUNAVIBIA_URL`, sets one
   app's address when it does not follow the pattern.
 - Luna Sentia's card opens its user settings, `/admin` at `LUNA_SSO_URL`, and only the
