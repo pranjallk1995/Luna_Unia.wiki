@@ -55,7 +55,8 @@ LUNA_SSO_INTERNAL_URL=http://luna-sentia-auth:8000
   app's address when it does not follow the pattern.
 - Luna Sentia's card opens its user settings, `/admin` at `LUNA_SSO_URL`, and only the
   owner sees it. Beside them are links to Adminer at `LUNASENTIA_URL` (default
-  `http://localhost:19000`, which works only on the machine running Luna), to the
+  `http://localhost:19000`, which works only on the machine running Luna), to Neo4j Browser for the shared graph
+  at `LUNASENTIA_GRAPH_URL` (default `http://localhost:19474`), to the
   model monitor at `LUNASENTIA_MONITOR_URL` (default `http://localhost:19002`), and to SonarQube, every app's
   code quality, at `LUNASENTIA_SONAR_URL` (default `http://localhost:19003`). To open
   them from other devices, route public hostnames to those ports in your tunnel and set

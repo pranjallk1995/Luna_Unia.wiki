@@ -22,7 +22,8 @@
 
 Every Luna app but Luna Socia is a React UI plus a FastMCP service on Luna Sentia's
 `luna_sentia_network`; Socia, the owner's chat with Luna, is one service with no MCP
-server of its own. Each app's data lives in Sentia's PostgreSQL, people sign in through Sentia's
+server of its own. Each app's data lives in Sentia's PostgreSQL (Lexia's documents and their extracted details in
+Sentia's Neo4j graph), people sign in through Sentia's
 `auth`, and model calls go through Sentia's model monitor, which times each one, samples
 the GPU and keeps Socia's chat model resident, to its Ollama. Socia's pictures come from
 Sentia's image service (Qwen-Image 2.1 with diffusers), which takes turns with Ollama on the GPU. Visia's SigLIP 2, Vibia's CLAP
@@ -62,7 +63,7 @@ they answer (2 seconds at most each):
 | --- | --- | --- |
 | Visia, Vita, Lumia, Fiora, Lexia, Vibia, Eurekia | `http://luna-<app>-ui:8501/_stcore/health` (kept by the React apps as an alias of `/health`), then `http://luna-<app>-mcp:8000/health` | The app's UI |
 | Socia | `http://luna-socia-ui:8501/health`; it has no MCP server | The chat, for the owner only |
-| Sentia | Adminer (`luna-sentia-adminer:8080`), sign-on (`luna-sentia-auth:8000/health`), models (`luna-sentia-ollama:11434/api/version`), the model monitor (`luna-sentia-monitor:8000/health`), and the image service (`luna-sentia-imagegen:8000/health`) | Its user settings, with links to Adminer and the model monitor |
+| Sentia | Adminer (`luna-sentia-adminer:8080`), the graph (`luna-sentia-graph:7474`), sign-on (`luna-sentia-auth:8000/health`), models (`luna-sentia-ollama:11434/api/version`), the model monitor (`luna-sentia-monitor:8000/health`), the image service (`luna-sentia-imagegen:8000/health`), and SonarQube (`luna-sentia-sonarqube:9000/api/system/status`) | Its user settings, with links to Adminer, Neo4j Browser (Graph), the model monitor and SonarQube |
 
 - **Running:** every check answers. The card opens the app.
 - **`MCP not responding`** (or another service): the UI answers but a service behind it
