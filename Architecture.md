@@ -11,8 +11,8 @@
 | --- | --- | --- | --- |
 | `huihui_ai/qwen3-vl-abliterated:8b-instruct` (Qwen3-VL 8B, uncensored) | Ollama, at 16k context for every app; in Socia's chat model's place while Luna looks at a photo | Lexia (`DOCUMENT_MODEL`), Visia (`VISION_MODEL`), Vibia (`CAPTION_MODEL`), Fiora (`OLLAMA_MODEL`), Socia's photo replies (`LUNASOCIA_VISION_MODEL`) | `model_checks/check_model.py`, then Lexia's, Visia's and Vibia's `model_evaluations/` and Socia's cat game |
 | `huihui_ai/qwen3-abliterated:8b` (Qwen3 8B, uncensored) | Ollama, resident at `SENTIA_RESIDENT_CONTEXT` | Socia's chat (`LUNASOCIA_CHAT_MODEL`) | `model_checks/check_model.py --context 8192`, then Socia's `model_evaluations/` |
-| `qwen3-embedding:0.6b` (Qwen3-Embedding 0.6B) | Ollama, resident beside Socia's chat model (1 GB, at 4k) | Lexia's semantic search and Eurekia's search (`EMBEDDING_MODEL` in each); what Socia remembers by herself, and the lines of her memory a message is about (`LUNASOCIA_EMBED_MODEL`) | Re-embed with Lexia's `reindex_semantic_search`; train Socia's neurons again (her notebook 03, Part B) |
-| Qwen-Image 2.1 Turbo (4-bit text encoder, int8 diffusion model) | Sentia's imagegen (diffusers), GPU, one picture at a time | Socia's pictures of Luna; pictures drawn on request in Vita (food), Vibia (covers), Visia (new images) and Eurekia (entries) | A few pictures by hand |
+| `qwen3-embedding:0.6b` (Qwen3-Embedding 0.6B) | Ollama, resident beside Socia's chat model (1 GB, at 4k) | Lexia's semantic search and Scientia's search (`EMBEDDING_MODEL` in each); what Socia remembers by herself, and the lines of her memory a message is about (`LUNASOCIA_EMBED_MODEL`) | Re-embed with Lexia's `reindex_semantic_search`; train Socia's neurons again (her notebook 03, Part B) |
+| Qwen-Image 2.1 Turbo (4-bit text encoder, int8 diffusion model) | Sentia's imagegen (diffusers), GPU, one picture at a time | Socia's pictures of Luna; pictures drawn on request in Vita (food), Vibia (covers), Visia (new images) and Scientia (entries) | A few pictures by hand |
 | SigLIP 2 (`google/siglip2-base-patch16-224`) | Visia itself, GPU only | Visia's meaning search | Pinned in Visia's image; `backfill_metadata` re-embeds |
 | CLAP (`laion/clap-htsat-unfused`) | Vibia itself, GPU or CPU | Vibia's listening and search | Pinned in Vibia's image; every track is heard again |
 | Docling (layout, tables, OCR) | Lexia itself, GPU or CPU | Lexia's page reading | Pinned in Lexia's image |
@@ -33,10 +33,10 @@ for Lumia, and cover art for Vibia. The rose line is lab reports: Vita reads the
 with their results and PDFs, for its Health reports page. Grey dashed lines are planned: links into Fiora (tax
 details from Lexia, transaction image and icon URLs from Visia). Luna Unia is the one home
 for the other apps, on port 42069: it checks which Luna stacks are running and opens each
-one with the shared sign-in. Luna Eurekia keeps
+one with the shared sign-in. Luna Scientia keeps
 chapters of AI conversations: a LangGraph workflow asks the assistant for each part over MCP, and
 Sentia's embedding model makes them searchable by meaning. The purple line is the mood and beats of the track Vibia
-plays, which Lumia's lights follow. The green line is Socia using the other apps' MCP tools (Eurekia's not yet)
+plays, which Lumia's lights follow. The green line is Socia using the other apps' MCP tools (Scientia's not yet)
 and Sentia's, as the owner: it signs in to them with OAuth like any MCP client, so Luna can
 play music, dim the lights or find a photo from the chat.
 
@@ -61,7 +61,7 @@ they answer (2 seconds at most each):
 
 | Stack | Checks | Card opens |
 | --- | --- | --- |
-| Visia, Vita, Lumia, Fiora, Lexia, Vibia, Eurekia | `http://luna-<app>-ui:8501/_stcore/health` (kept by the React apps as an alias of `/health`), then `http://luna-<app>-mcp:8000/health` | The app's UI |
+| Visia, Vita, Lumia, Fiora, Lexia, Vibia, Scientia | `http://luna-<app>-ui:8501/_stcore/health` (kept by the React apps as an alias of `/health`), then `http://luna-<app>-mcp:8000/health` | The app's UI |
 | Socia | `http://luna-socia-ui:8501/health`; it has no MCP server | The chat, for the owner only |
 | Sentia | Adminer (`luna-sentia-adminer:8080`), the graph (`luna-sentia-graph:7474`), sign-on (`luna-sentia-auth:8000/health`), models (`luna-sentia-ollama:11434/api/version`), the model monitor (`luna-sentia-monitor:8000/health`), the image service (`luna-sentia-imagegen:8000/health`), and SonarQube (`luna-sentia-sonarqube:9000/api/system/status`) | Its user settings, with links to Adminer, Neo4j Browser (Graph), the model monitor and SonarQube |
 
